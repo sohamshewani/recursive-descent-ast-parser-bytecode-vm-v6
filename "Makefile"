@@ -1,0 +1,11 @@
+CXX = g++
+CPPFLAGS += -std=c++17
+OBJS := parser.o ast.o codegen.o vm.o
+
+all: tests
+
+tests: $(OBJS)
+	$(CXX) $(CPPFLAGS) $^ -o tests
+
+clean:
+	rm -f *.o tests

@@ -1,0 +1,21 @@
+// This is the entry point for running all tests.
+#include <iostream>
+#include "tests/test_parser.cpp"
+#include "tests/test_codegen.cpp"
+#include "tests/test_vm.cpp"
+
+int main() {
+    // Run parser tests
+    std::cout << "Running Parser Tests..." << std::endl;
+    test_parser();
+
+    // Run codegen tests
+    std::cout << "Running Codegen Tests..." << std::endl;
+    test_codegen();
+
+    // Run VM tests
+    std::cout << "Running VM Tests..." << std::endl;
+    test_vm();
+
+    return 0;
+}

@@ -1,0 +1,19 @@
+#pragma once
+#include <vector>
+namespace codegen {
+class CodeGenerator;
+
+class Instruction {
+public:
+  enum Op { ADD, SUBTRACT } op;
+};
+
+// The CodeGenerator class that generates bytecode from the AST
+class CodeGenerator {
+public:
+  explicit CodeGenerator(const std::unique_ptr<ast::Node>& ast);
+  void generateBytecode();
+private:
+  const std::unique_ptr<ast::Node> ast;
+};
+} // namespace codegen

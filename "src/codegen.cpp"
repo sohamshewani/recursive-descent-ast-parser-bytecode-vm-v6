@@ -1,0 +1,20 @@
+#include "codegen.h"
+#include <cassert>
+
+namespace codegen {
+CodeGenerator::CodeGenerator(const std::unique_ptr<ast::Node>& ast) : ast(ast) {}
+
+void CodeGenerator::generateBytecode() {
+  if (auto intNode = dynamic_cast<const ast::IntNode*>(ast.get())) {
+    // Generate integer constant instruction
+  } else if (auto stringNode = dynamic_cast<const ast::StringNode*>(ast.get())) {
+    // Generate string constant instruction
+  } else if (auto binOpNode = dynamic_cast<const ast::BinOpNode*>(ast.get())) {
+    generateBytecodeForBinOp(static_cast<Instruction::Op>(binOpNode->op), binOpNode->children);
+  }
+}
+
+void CodeGenerator::generateBytecodeForBinOp(Instruction::Op op, const std::vector<std::unique_ptr<ast::Node>>& children) {
+  // Generate instructions for the binary operation and its children
+}
+} // namespace codegen

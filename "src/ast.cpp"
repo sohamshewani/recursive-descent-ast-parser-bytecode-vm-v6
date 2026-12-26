@@ -1,0 +1,12 @@
+#include "ast.h"
+#include <cassert>
+
+namespace ast {
+void IntNode::accept(Visitor& visitor) const {
+  visitor.visit(*this);
+}
+
+void StringNode::accept(Visitor& visitor) const {
+  visitor.visit(*this);
+}
+} // namespace ast

@@ -1,0 +1,21 @@
+#include <gtest/gtest.h>
+#include "parser.h"
+#include <vector>
+
+namespace {
+using ::testing::IsEmpty;
+
+TEST(ParserTest, ParseIntExpression) {
+  std::vector<parser::Token> tokens = {{parser::Token::INT, "123"}};
+  parser::Parser parser(tokens);
+  auto astNode = parser.parse();
+  ASSERT_TRUE(astNode != nullptr);
+}
+
+TEST(ParserTest, ParseExpressionWithSpaces) {
+  std::vector<parser::Token> tokens = {{parser::Token::INT, "1"}, {parser::Token::PLUS, "+"}, {parser::Token::INT, "2"}};
+  parser::Parser parser(tokens);
+  auto astNode = parser.parse();
+  ASSERT_TRUE(astNode != nullptr);
+}
+} // namespace

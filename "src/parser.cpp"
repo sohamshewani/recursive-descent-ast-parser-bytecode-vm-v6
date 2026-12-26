@@ -1,0 +1,63 @@
+#include "parser.h"
+#include <cassert>
+
+namespace parser {
+
+Parser::Parser(const std::vector<Token>& tokens) : tokens(tokens), index(0) {}
+
+Node* Parser::parse() {
+  return parseExpression();
+}
+
+std::unique_ptr<Node> Parser::parseFactor() {
+  assert(index < tokens.size());
+  if (tokens[index].type == Token::INT) {
+    auto node = std::make_unique<IntNode>();
+    node->value = std::stoi(tokens[index].value);
+    index++;
+    return node;
+  } else if (tokens[index].type == Token::LPAREN) {
+    index++;
+    auto expr = parseExpression();
+    assert(tokens[index - 1].type == Token::RPAREN);
+    index++;
+    return std::move(expr);
+  }
+  error("Unexpected token for factor");
+  return nullptr; // Should never reach here
+}
+
+std::unique_ptr<Node> Parser::parseTerm() {
+  auto node = parseFactor();
+  while (index < tokens.size() && (tokens[index].type == Token::TIMES || tokens[index].type == Token::DIVIDE)) {
+    NodeWithChildren* newNode = new BinOpNode;
+    newNode->op = tokens[index].type == Token::TIMES ? BinOpNode::Op::PLUS : BinOpNode::Op::MINUS;
+    newNode->precedence = (tokens[index].type == Token::TIMES) ? 10 : 5;
+    newNode->children.push_back(std::move(node));
+
+    node = std::unique_ptr<Node>(newNode);
+    index++;
+    node->children.push_back(parseFactor());
+  }
+  return node;
+}
+
+std::unique_ptr<Node> Parser::parseExpression(int precedence) {
+  auto node = parseTerm();
+  while (index < tokens.size() && precedence < tokens[index].type.precedence()) {
+    NodeWithChildren* newNode = new BinOpNode;
+    newNode->op = tokens[index].type == Token::PLUS ? BinOpNode::Op::PLUS : BinOpNode::Op::MINUS;
+    newNode->precedence = (tokens[index].type == Token::PLUS) ? 20 : 15;
+    newNode->children.push_back(std::move(node));
+
+    node = std::unique_ptr<Node>(newNode);
+    index++;
+    node->children.push_back(parseTerm());
+  }
+  return node;
+}
+
+void Parser::error(const std::string& message) const {
+  throw std::runtime_error(message + " at position ", index, " in the input expression.");
+}
+} // namespace parser

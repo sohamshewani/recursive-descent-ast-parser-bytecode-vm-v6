@@ -1,0 +1,18 @@
+#include "vm.h"
+#include <cassert>
+
+namespace vm {
+void VirtualMachine::execute(const std::vector<codegen::Instruction>& bytecode) {
+  for (const auto& instr : bytecode) {
+    InstructionSet::instructions[instr.op](*this);
+  }
+}
+
+void addInstruction(VirtualMachine& vm) {
+  // Implementation of the ADD instruction
+}
+
+void subtractInstruction(VirtualMachine& vm) {
+  // Implementation of the SUBTRACT instruction
+}
+} // namespace vm

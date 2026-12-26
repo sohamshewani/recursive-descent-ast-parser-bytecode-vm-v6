@@ -1,0 +1,25 @@
+#pragma once
+#include <memory>
+namespace ast {
+// Represents a generic AST node with an accept method for visitor pattern
+struct Node {
+  virtual ~Node() = default;
+  virtual void accept(Visitor& visitor) const = 0;
+};
+
+// Represents an integer value in the AST
+struct IntNode final : public Node {
+  int value;
+};
+
+// Represents a string value in the AST
+struct StringNode final : public Node {
+  std::string value;
+};
+
+// Base class for nodes that have children
+struct NodeWithChildren : public Node {
+  std::vector<std::unique_ptr<Node>> children;
+};
+
+} // namespace ast

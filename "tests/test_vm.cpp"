@@ -1,0 +1,18 @@
+#include <gtest/gtest.h>
+#include "vm.h"
+
+namespace {
+using ::testing::IsEmpty;
+
+TEST(VmTest, ExecuteAddInstruction) {
+  codegen::Instruction instr = {codegen::Instruction::ADD};
+  vm::VirtualMachine vm;
+  vm.execute({instr});
+}
+
+TEST(VmTest, ExecuteSubtractInstruction) {
+  codegen::Instruction instr = {codegen::Instruction::SUBTRACT};
+  vm::VirtualMachine vm;
+  vm.execute({instr});
+}
+} // namespace

@@ -1,0 +1,67 @@
+#pragma once
+#include <string>
+#include <vector>
+#include <memory>
+
+namespace parser {
+
+class Parser;
+
+// Represents a token in the input expression
+struct Token {
+  enum Type { INT, STRING, PLUS, MINUS, TIMES, DIVIDE, LPAREN, RPAREN } type;
+  std::string value;
+};
+
+// Represents an Abstract Syntax Tree (AST)
+class Node {
+public:
+  virtual ~Node() = default;
+  virtual void accept(Visitor& visitor) const = 0;
+};
+
+// Base class for AST nodes with children
+struct NodeWithChildren : public Node {
+  std::vector<std::unique_ptr<Node>> children;
+};
+
+// Represents an integer node in the AST
+struct IntNode final : public NodeWithChildren {
+  int value;
+};
+
+// Represents a string node in the AST
+struct StringNode final : public NodeWithChildren {
+  std::string value;
+};
+
+// Represents a binary operation node in the AST (e.g., addition, subtraction)
+struct BinOpNode final : public NodeWithChildren {
+  enum class Op { PLUS, MINUS } op;
+  int precedence; // Precedence of this operator
+};
+
+// Visitor pattern for tree traversal
+class Visitor {
+public:
+  virtual ~Visitor() = default;
+  virtual void visit(IntNode& node) = 0;
+  virtual void visit(StringNode& node) = 0;
+  virtual void visit(BinOpNode& node) = 0;
+};
+
+// The Parser class that generates the AST from input tokens
+class Parser {
+public:
+  Parser(const std::vector<Token>& tokens);
+  Node* parse();
+private:
+  const std::vector<Token>& tokens;
+  size_t index;
+  void error(const std::string& message) const;
+  std::unique_ptr<Node> parseExpression(int precedence = -1);
+  std::unique_ptr<Node> parseTerm();
+  std::unique_ptr<Node> parseFactor();
+};
+
+} // namespace parser

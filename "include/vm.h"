@@ -1,0 +1,24 @@
+#pragma once
+#include <unordered_map>
+namespace vm {
+class VirtualMachine;
+typedef void (*Instruction)(VirtualMachine& vm);
+
+class InstructionSet {
+public:
+  static constexpr std::unordered_map<codegen::Instruction::Op, Instruction> instructions{
+    {codegen::Instruction::ADD, &addInstruction},
+    {codegen::Instruction::SUBTRACT, &subtractInstruction}
+  };
+};
+
+// The VirtualMachine class that executes bytecode
+class VirtualMachine {
+public:
+  void execute(const std::vector<codegen::Instruction>& bytecode);
+private:
+  // Function pointers for individual instructions
+  static void addInstruction(VirtualMachine& vm);
+  static void subtractInstruction(VirtualMachine& vm);
+};
+} // namespace vm
